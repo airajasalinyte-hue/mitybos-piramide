@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="UTF-8">
+<title>Mitybos Piramidė – Vaikams</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f2f7f5;
+    text-align: center;
+}
+
+h1 {
+    color: #2c7a7b;
+}
+
+.game {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 20px;
+}
+
+.products {
+    width: 200px;
+}
+
+.product {
+    background: #fff;
+    border: 2px solid #2c7a7b;
+    border-radius: 8px;
+    padding: 10px;
+    margin: 10px;
+    cursor: grab;
+}
+
+.pyramid {
+    width: 300px;
+}
+
+.level {
+    border: 2px dashed #555;
+    margin: 8px auto;
+    padding: 15px;
+    min-height: 50px;
+    background: #e6fffa;
+}
+
+.level[data-level="grudai"] { width: 280px; }
+.level[data-level="darzoves"] { width: 240px; }
+.level[data-level="baltymai"] { width: 200px; }
+.level[data-level="saldumynai"] { width: 160px; }
+
+.message {
+    font-size: 18px;
+    margin-top: 20px;
+}
+</style>
+</head>
+<body>
+
+<h1>🍎 Sudėk maistą į mitybos piramidę</h1>
+<p>Nutempk produktus į tinkamą piramidės vietą</p>
+
+<div class="game">
+    <div class="products">
+        <div class="product" draggable="true" data-type="grudai">🍞 Duona</div>
+        <div class="product" draggable="true" data-type="darzoves">🥕 Morka</div>
+        <div class="product" draggable="true" data-type="baltymai">🧀 Sūris</div>
+        <div class="product" draggable="true" data-type="saldumynai">🍬 Saldainis</div>
+    </div>
+
+    <div class="pyramid">
+        <div class="level" data-level="saldumynai">🍭 Saldumynai (retai)</div>
+        <div class="level" data-level="baltymai">🧀 Baltymai</div>
+        <div class="level" data-level="darzoves">🥕 Daržovės ir vaisiai</div>
+        <div class="level" data-level="grudai">🍞 Grūdiniai produktai</div>
+    </div>
+</div>
+
+<div class="message" id="message"></div>
+
+<script>
+const products = document.querySelectorAll('.product');
+const levels = document.querySelectorAll('.level');
+const message = document.getElementById('message');
+
+products.forEach(product => {
+    product.addEventListener('dragstart', e => {
+        e.dataTransfer.setData('type', product.dataset.type);
+        e.dataTransfer.setData('text', product.textContent);
+    });
+});
+
+levels.forEach(level => {
+    level.addEventListener('dragover', e => e.preventDefault());
+
+    level.addEventListener('drop', e => {
+        e.preventDefault();
+        const productType = e.dataTransfer.getData('type');
+        const productText = e.dataTransfer.getData('text');
+
+        if (productType === level.dataset.level) {
+            level.innerHTML += `<div>${productText}</div>`;
+            message.textContent = "✅ Puiku! Teisingai!";
+            message.style.color = "green";
+        } else {
+            message.textContent = "❌ Pabandyk dar kartą!";
+            message.style.color = "red";
+        }
+    });
+});
+</script>
+
+</body>
+</html>
